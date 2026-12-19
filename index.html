@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-portal="opac">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPerpus — Sistem Informasi Manajemen Perpustakaan</title>
+  <meta name="description" content="Platform otomasi perpustakaan terpadu: Katalog OPAC publik, Buku Tamu Digital, Portal Anggota, dan Backoffice Pustakawan.">
+
+  <!-- Prinsip 9 Instant UX Pro: Preconnect ke GAS & Fonts untuk pangkas latensi koneksi awal -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Modular Lightweight CSS (Zero Tailwind Play CDN overhead di perangkat seluler) -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <!-- Indikator Status Jaringan Offline -->
+  <div id="offline-banner" class="offline-banner hidden" role="alert">
+    <span>Koneksi internet terputus — menampilkan data cache lokal.</span>
+    <button type="button" class="btn-mini" onclick="location.reload()">Coba Lagi</button>
+  </div>
+
+  <!-- Akar Aplikasi Single-Page Application (SPA) -->
+  <div id="app" class="app-root">
+    <div class="boot-splash">
+      <div class="boot-spinner"></div>
+      <p>Memuat SIMPerpus...</p>
+    </div>
+  </div>
+
+  <!-- Modal / Drawer Global -->
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+
+  <!-- Prinsip 12 Tagihan: Popup Lightbox Bukti Transfer langsung di <body> (anti-backdrop-filter trap) -->
+  <div id="bukti-lightbox" class="lightbox-root hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Bukti Pembayaran"></div>
+
+  <!-- Area Cetak Khusus Thermal / Label / Barcode / Kartu Anggota -->
+  <div id="print-stage" class="print-stage"></div>
+
+  <!-- Toast Notifikasi Mengambang -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Pustaka Ringan Deferred untuk QR, Barcode, Grafik 21 Laporan, dan Kwitansi PDF Browser -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- Aplikasi Inti SIMPerpus (Modular, Relatif untuk GitHub Pages Subpath-Safe) -->
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/struk-engine.js"></script>
+  <script defer src="./js/struk-printer.js"></script>
+  <script defer src="./js/struk-ui.js"></script>
+  <script defer src="./js/kwitansi-pdf.js"></script>
+  <script defer src="./js/views-opac.js"></script>
+  <script defer src="./js/views-member.js"></script>
+  <script defer src="./js/views-admin-core.js"></script>
+  <script defer src="./js/views-admin-reports.js"></script>
+  <script defer src="./js/views-admin-addons.js"></script>
+  <script defer src="./js/views-admin-system.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
